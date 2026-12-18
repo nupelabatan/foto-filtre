@@ -94,3 +94,5 @@ def damga(d, metin="© Foto Filtre"):
     return np.array(
         Image.alpha_composite(im, katman).convert("RGB")
     )
+    def dikey_aynala(d: np.ndarray) -> np.ndarray:
+    return np.flipud(d).copy()
