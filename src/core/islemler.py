@@ -96,3 +96,28 @@ def damga(d, metin="© Foto Filtre"):
     )
     def dikey_aynala(d: np.ndarray) -> np.ndarray:
     return np.flipud(d).copy()
+    def kirmizi_ton(d: np.ndarray) -> np.ndarray:
+    sonuc = d.astype(np.int16)
+    sonuc[:, :, 0] += 50
+    return np.clip(sonuc, 0, 255).astype(np.uint8)
+
+
+def soguk_ton(d: np.ndarray) -> np.ndarray:
+    sonuc = d.astype(np.int16)
+    sonuc[:, :, 2] += 50
+    return np.clip(sonuc, 0, 255).astype(np.uint8)
+
+
+def kontrast(d: np.ndarray) -> np.ndarray:
+    sonuc = (d.astype(np.float32) - 128) * 1.5 + 128
+    return np.clip(sonuc, 0, 255).astype(np.uint8)
+
+
+def kabartma(d: np.ndarray) -> np.ndarray:
+    im = Image.fromarray(d).filter(ImageFilter.EMBOSS)
+    return np.array(im)
+
+
+def yumusat(d: np.ndarray) -> np.ndarray:
+    im = Image.fromarray(d).filter(ImageFilter.SMOOTH)
+    return np.array(im)
